@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUIZ APP</title>
+  <link rel="stylesheet" href="quiz app.css">
+</head>
+<body>
+  <section id="start-screen">
+  <h1>WELCOME</h1>
+ <h4 id="h4">Test your football knowledge with 10 multiple-choice questions</h4>
+<button id="start">START QUIZ</button>
+  </section>
+
+  <section id="quiz">
+    <div id="quiz-questions">
+      <h3 id="h3"></h3>
+      <ul id="options"></ul>
+       <button id="previous">Previous page</button>
+  <button id="next">Next page</button>
+  <button id="submit">Submit</button>
+ 
+</div>
+  </section>
+
+  <section id="results">
+
+  </section>
+
+
+
+<script>
+
+  const quizQuestions = [
+    {
+      question:"Who won the FIFA World Cup in 2022?",
+      options: ["Argentina", "France", "Brazil", "Germany"],
+      correctAnswer:"Argentina"
+    },
+    {
+      question:"Which player has won the most Ballon d'Or awards?",
+      options: ["Lionel Messi", "Cristiano Ronaldo", "Zinedine Zidane", "Ronaldinho"],
+      correctAnswer:"Lionel Messi"
+    },
+     {
+      question:"What is the name of the stadium where Manchester United plays?",
+      options: ["Old Trafford", "Anfield", "Camp Nou", "Etihad Stadium"],
+      correctAnswer:"Old Trafford"
+    },
+
+     {
+      question:"Which country has won the most FIFA World Cups?",
+      options: ["Brazil", "Germany", "Italy", "Argentina"],
+      correctAnswer:"Brazil"
+    },
+
+     {
+      question:"Which club has won the most UEFA Champions League titles?",
+      options: ["Real Madrid", "AC Milan", "Liverpool", "Bayern Munich"],
+      correctAnswer:"Real Madrid"
+    },
+
+     {
+      question:"Who is the Premier League's all-time top scorer?",
+      options: ["Alan Shearer", "Wayne Rooney", "Sergio Agüero", "Thierry Henry"],
+      correctAnswer:"Alan Shearer"
+    },
+
+     {
+      question:"Which country reached the semi-finals in the 2022 World Cup?",
+      options: ["Morocco", "Nigeria", "Senegal", "Ghana"],
+      correctAnswer:"Morocco"
+    },
+
+     {
+      question:"What position does Virgil van Dijk play?",
+      options: ["Defender", "Midfielder", "Striker", "Goalkeeper"],
+      correctAnswer:"Defender"
+
+    },
+
+     {
+      question:"Who won the UEFA Euro 2020 (held in 2021)?",
+      options: ["Italy", "England", "Spain", "Portugal"],
+      correctAnswer:"Italy"
+    },
+
+     {
+      question:"Which country hosted the 2018 FIFA World Cup?",
+      options: ["Russia","Qatar","Brazil","Germany"],
+      correctAnswer:"Russia"
+    },
+    ]
+    let usersChoice = [null,null,null,null,null,null,null,null,null,null]
+    let optionCount = 0;
+    let indexCount = 0;
+    const nextBtn = document.getElementById("next")
+    const previousBtn = document.getElementById("previous")
+    const submitBtn = document.getElementById("submit")
+      const h3 = document.getElementById("h3")
+     function renderQuestion() {
+  h3.textContent = quizQuestions[indexCount].question;
+
+  const opts = document.getElementById("options");
+  opts.innerHTML = ""; // clear old options
+
+  quizQuestions[indexCount].options.forEach((opt) => {
+    const li = document.createElement("li");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "option";
+    radio.value = opt;
+    radio.onclick = () => usersChoice[indexCount] = radio.value;
+
+    if (usersChoice[indexCount] === opt) {
+      radio.checked = true;
+    }
+
+    li.appendChild(radio);
+    li.append(opt);
+    opts.appendChild(li);
+  });
+}
+
+        
+previousBtn.style.display = "none";
+nextBtn.style.display ="none";
+submitBtn.style.display ="none"
+  const startBtn = document.getElementById("start");
+  startBtn.addEventListener("click", function()
+{
+  const start = document.getElementById("start-screen");
+  start.textContent = "";
+
+    document.getElementById("quiz").style.display = "block";
+nextBtn.style.display ="inline";
+  renderQuestion();
+  
+
+
+})
+
+function updateButtonVisibility(){
+if(indexCount === 0){
+  previousBtn.style.display ="none";
+}
+else{
+  previousBtn.style.display ="inline";
+}
+if(indexCount === quizQuestions.length - 1){
+  nextBtn.style.display ="none";
+  submitBtn.style.display ="inline"
+}
+else{
+  nextBtn.style.display ="inline";
+  submitBtn.style.display="none";
+}
+}
+
+ nextBtn.addEventListener("click", function(){
+ indexCount ++;
+  renderQuestion();
+updateButtonVisibility();
+
+})
+
+
+
+
+previousBtn.addEventListener("click", function(){
+ indexCount --;
+ renderQuestion();
+updateButtonVisibility();
+})
+
+submitBtn.addEventListener("click", function(){
+  const q1 = document.getElementById("quiz")
+ q1.textContent ="";
+
+let scoreCount = 0;
+for (let i = 0; i < quizQuestions.length; i++) {
+
+ if(quizQuestions[i].correctAnswer === usersChoice[i]){
+ scoreCount++
+}
+}
+
+
+const results = document.getElementById("results")
+results.textContent =`Your score is ${scoreCount}/${quizQuestions.length}`
+if(scoreCount > 7){
+  results.textContent += " - Good Job"
+}
+else if(scoreCount > 4 && scoreCount < 7){
+  results.textContent += " - Average"
+}
+else if(scoreCount < 4){
+  results.textContent += " - Poor"
+}
+})
+
+</script>
+</body>
+</html>
